@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { contextStills, contextMetadata, contextEvidence, isContextCategory } from '../src/components/work/contextArtwork.js';
+const image = src => ({type:'image',src});
+const video = src => ({type:'video',src});
+test('only experience and communities get contextual artwork',()=>{assert.equal(isContextCategory('experience'),true);assert.equal(isContextCategory('communities'),true);assert.equal(isContextCategory('projects'),false);});
+test('uses unique safe stills in published order',()=>{assert.deepEqual(contextStills({media:[image('/a.png'),image('/a.png'),image('javascript:alert(1)'),video('/movie.mp4'),{...video('/b.mp4'),poster:'/b.png'}]}).map(x=>x.src),['/a.png','/b.png']);});
+test('missing media has no fabricated fallback',()=>{assert.deepEqual(contextStills({}),[]);assert.deepEqual(contextStills({media:[video('/movie.mp4')]}),[]);});
+test('metadata contains only published role and date',()=>{assert.deepEqual(contextMetadata({role:' Engineer ',date:'2025',location:'ignored'}),['Engineer','2025']);assert.deepEqual(contextMetadata({}),[]);});
+test('additional image evidence excludes opening photos and duplicates',()=>{const a=image('/a.png'),b=image('/b.png'),c=image('/c.png');assert.deepEqual(contextEvidence([a,b,b,c]),[c]);assert.deepEqual(contextEvidence([video('/movie.mp4'),a,b]),[b]);assert.deepEqual(contextEvidence([a,b]),[]);});

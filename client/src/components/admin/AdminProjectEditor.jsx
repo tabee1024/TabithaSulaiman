@@ -32,7 +32,7 @@ const DISPLAY_TYPE_OPTIONS = [
      },
      {
           value: "leadership",
-          label: "Leadership",
+          label: "Community",
      },
 ];
 
@@ -292,6 +292,12 @@ function buildEditorState(project) {
                     draft.searchableTags
                ),
 
+          associationsText: Array.isArray(draft.associations)
+               ? draft.associations.filter(item => item?.targetSlug).map(item =>
+                    item.description ? `${item.targetSlug} | ${item.description}` : item.targetSlug
+                 ).join("\n")
+               : "",
+
           caseStudyContext:
                caseStudy.context || "",
 
@@ -359,6 +365,17 @@ function buildDraftPayload(formData) {
                "Project title is required."
           );
      }
+
+     const associations = linesToArray(formData.associationsText || "").map(line => {
+          const [target, ...description] = line.split("|");
+          return { targetSlug: target.trim().toLowerCase(), description: description.join("|").trim() };
+     });
+     if (associations.length > 30) throw new Error("Use at most 30 associated entries.");
+     if (associations.some(item => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.targetSlug) || item.targetSlug.length > 140 || item.description.length > 300)) {
+          throw new Error("Use an existing entry slug and at most 300 characters of context per association.");
+     }
+     if (associations.some(item => item.targetSlug === slug)) throw new Error("An entry cannot be associated with itself.");
+     if (new Set(associations.map(item => item.targetSlug)).size !== associations.length) throw new Error("Each associated entry should appear only once.");
 
      const sortDate =
           formData.sortDate
@@ -485,6 +502,8 @@ function buildDraftPayload(formData) {
                     linesToArray(
                          formData.searchableTagsText
                     ),
+
+               associations,
 
                caseStudy: {
                     context:
@@ -729,7 +748,7 @@ function AdminProjectEditor({
 
                const response =
                     await fetch(
-                         `/api/admin/projects/${project._id}/publish`,
+                         `/api/admin/projects/${project._id}/${isPublishingAction ? "publish" : "unpublish"}`,
                          {
                               method: "POST",
                               headers: {
@@ -1733,6 +1752,22 @@ function AdminProjectEditor({
                                         }
                                         rows="6"
                                    />
+                              </div>
+
+                              <div className="form-field">
+                                   <label htmlFor="project-editor-associations">Associated work</label>
+                                   <textarea
+                                        id="project-editor-associations"
+                                        name="associationsText"
+                                        value={formData.associationsText}
+                                        onChange={handleFieldChange}
+                                        rows="4"
+                                        aria-describedby="project-editor-associations-help"
+                                   />
+                                   <p id="project-editor-associations-help">
+                                        One existing entry slug per line. Optional context: slug | description.
+                                        Save and publish the draft. Reverse links appear automatically when both entries are published.
+                                   </p>
                               </div>
                          </div>
                     </details>

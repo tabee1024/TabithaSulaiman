@@ -22,7 +22,7 @@ export async function sendContactNotification(contactMessage) {
         }${contactMessage.company ? ` @ ${contactMessage.company}` : ""}`;
 
     // Awaits Resend API respons after sending an email with contact info.
-    await resend.emails.send({
+    const result = await resend.emails.send({
         from: notificationFrom,
         to: notificationTo,
         replyTo: contactMessage.email,
@@ -41,4 +41,5 @@ Message:
 ${contactMessage.message}
         `.trim(),
     });
+    if (result?.error) throw new Error("Resend rejected the notification.");
 }

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import Navbar from "../components/layout/Navbar";
 import AdminProjectEditor from "../components/admin/AdminProjectEditor";
+import AdminCreateEntry from "../components/admin/AdminCreateEntry";
+import { createEntry } from "../components/admin/createEntryModel";
 
 const initialLoginData = {
      email: "",
@@ -126,6 +128,8 @@ function AdminDashboard() {
 
      const [selectedProject, setSelectedProject] =
           useState(null);
+
+     const [showCreateEntry, setShowCreateEntry] = useState(false);
 
      const [editingProjectId, setEditingProjectId] =
           useState("");
@@ -315,6 +319,7 @@ function AdminDashboard() {
                setMessages([]);
                setProjects([]);
                setSelectedProject(null);
+               setShowCreateEntry(false);
                setEditingProjectId("");
 
                setActiveAdminView(
@@ -617,6 +622,27 @@ function AdminDashboard() {
 
 
 
+     async function handleCreateEntry(fields) {
+          setIsLoading(true);
+          setStatusMessage("");
+          try {
+               const project = await createEntry(fields);
+               // Creation has succeeded. Open the returned draft even if list refresh fails.
+               setSelectedProject(project);
+               setShowCreateEntry(false);
+               try {
+                    await fetchProjects(includeArchivedProjects);
+                    setStatusMessage("Entry draft created. Add its details before publishing.");
+               } catch (error) {
+                    setProjects(current => current.some(item => item._id === project._id) ? current : [...current, project]);
+                    setStatusMessage("Draft created. The project list could not refresh; reload it before reordering.");
+               }
+          } finally {
+               setIsLoading(false);
+          }
+     }
+
+
      async function handleEditProject(projectId) {
           try {
                setEditingProjectId(
@@ -873,7 +899,8 @@ function AdminDashboard() {
      }
 
      function showMessages() {
-          if (selectedProject) {
+          if (isLoading) return;
+          if (selectedProject || showCreateEntry) {
                const shouldLeave =
                     window.confirm(
                          "Leave the project editor? Any unsaved changes will be lost."
@@ -886,6 +913,7 @@ function AdminDashboard() {
                setSelectedProject(
                     null
                );
+               setShowCreateEntry(false);
           }
 
           setActiveAdminView(
@@ -897,6 +925,7 @@ function AdminDashboard() {
 
 
      function showProjects() {
+          if (isLoading) return;
           setActiveAdminView(
                "projects"
           );
@@ -1300,6 +1329,12 @@ function AdminDashboard() {
                                                             onBack={handleCloseProjectEditor}
                                                             onSaved={handleProjectSaved}
                                                        />
+                                                  ) : showCreateEntry ? (
+                                                       <AdminCreateEntry
+                                                            busy={isLoading}
+                                                            onCreate={handleCreateEntry}
+                                                            onCancel={() => setShowCreateEntry(false)}
+                                                       />
                                                   ) : (
                                                        <>
                                                             <div className="admin-view-header">
@@ -1308,18 +1343,12 @@ function AdminDashboard() {
                                                                            Projects
                                                                       </h2>
 
-                                                                      <p>
-                                                                           View the
-                                                                           portfolio
-                                                                           projects
-                                                                           currently
-                                                                           stored in
-                                                                           MongoDB.
-                                                                           Editing
-                                                                           arrives in
-                                                                           the next
-                                                                           CMS step.
-                                                                      </p>
+                                                                      <p>Create and manage portfolio entries.</p>
+                                                                      <button type="button" className="button button-primary"
+                                                                           disabled={isLoading || Boolean(editingProjectId) || Boolean(reorderingProjectId)}
+                                                                           onClick={() => { setStatusMessage(""); setShowCreateEntry(true); }}>
+                                                                           + Add entry
+                                                                      </button>
                                                                  </div>
 
                                                                  <label className="admin-filter-control">

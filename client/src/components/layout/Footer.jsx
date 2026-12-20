@@ -1,7 +1,9 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
 import tsLogo from "../../assets/brand/ts-logo.png";
+import { PublicLayoutContext } from "./PublicLayout";
 
-function Footer() {
+function LegacyFooter() {
     const currentYear = new Date().getFullYear();
 
     return (
@@ -31,6 +33,12 @@ function Footer() {
             </div>
         </footer>
     );
+}
+
+// The persistent public layout owns navigation/footer; admin keeps legacy UI.
+function Footer() {
+    const hasEditorialLayout = useContext(PublicLayoutContext);
+    return hasEditorialLayout ? null : <LegacyFooter />;
 }
 
 export default Footer;

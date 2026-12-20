@@ -1,0 +1,138 @@
+/* shared public foundation. Legacy component styles and admin remain separate. */
+.ts-editorial-shell {
+  --editorial-paper: #f5f0e9;
+  --editorial-ink: #191b18;
+  --editorial-wine: #803a2b;
+  --editorial-line: #c9c0b6;
+  --editorial-green: #d8ddad;
+  --editorial-sans: Arial, Helvetica, sans-serif;
+  --editorial-serif: 'GFS Didot', Didot, 'Bodoni Moda', Georgia, serif;
+  --editorial-ease: cubic-bezier(.16,1,.3,1);
+  --editorial-header-height: 84px;
+  --editorial-gutter: clamp(20px, 5vw, 80px);
+  --editorial-section-gap: clamp(95px, 13vw, 190px);
+  /* Compatibility tokens for not-yet-migrated public components. */
+  --color-bg: var(--editorial-paper);
+  --color-cream: var(--editorial-paper);
+  --color-nav: var(--editorial-paper);
+  --font-body: var(--editorial-sans);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+  font: 16px/1.55 var(--editorial-sans);
+}
+.ts-editorial-shell .ts-editorial-wrap {
+  width: 100%; max-width: 1500px; margin-inline: auto;
+  padding-inline: var(--editorial-gutter);
+}
+.ts-editorial-shell .ts-editorial-content {
+  flex: 1 0 auto; min-width: 0;
+  scroll-margin-top: var(--editorial-header-height);
+}
+.ts-editorial-shell .ts-editorial-content:focus { outline: none; }
+.ts-editorial-shell .ts-editorial-header {
+  position: sticky; top: 0; z-index: 1000; flex: 0 0 auto;
+  background: var(--editorial-paper); border-bottom: 1px solid transparent;
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+.ts-editorial-shell .ts-editorial-header[data-scrolled] {
+  border-color: #191b1820; box-shadow: 0 8px 20px #191b1806;
+}
+.ts-editorial-shell .ts-editorial-header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: var(--editorial-header-height);
+}
+.ts-editorial-shell .ts-editorial-brand,
+.ts-editorial-shell .ts-editorial-footer-brand {
+  display: inline-flex; align-items: center; gap: 12px; flex: 0 0 auto;
+  color: inherit; text-decoration: none; font-size: 14px; font-weight: 700;
+  letter-spacing: -.025em;
+}
+.ts-editorial-shell .ts-editorial-brand img,
+.ts-editorial-shell .ts-editorial-footer-brand img { width: 46px; height: auto; object-fit: contain; }
+.ts-editorial-shell .ts-editorial-nav {
+  display: flex; position: relative; align-items: center;
+  gap: clamp(16px, 3vw, 44px); font-size: 14px;
+}
+.ts-editorial-shell .ts-editorial-nav a {
+  display: block; position: relative; padding: 9px 0;
+  white-space: nowrap; color: inherit; text-decoration: none;
+  transition: color .2s ease;
+}
+.ts-editorial-shell .ts-editorial-nav a::after {
+  content: ''; position: absolute; height: 1px; bottom: 0; left: 0; right: 0;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+  transition: transform .32s var(--editorial-ease);
+}
+.ts-editorial-shell .ts-editorial-nav a:hover::after,
+.ts-editorial-shell .ts-editorial-nav a:focus-visible::after,
+.ts-editorial-shell .ts-editorial-nav:not([data-indicator-ready]) a[aria-current=page]::after { transform: scaleX(1); }
+.ts-editorial-shell .ts-editorial-nav-indicator {
+  position: absolute; left: 0; bottom: 0; height: 1px;
+  width: var(--indicator-width, 0px); transform: translateX(var(--indicator-x, 0px));
+  background: var(--editorial-ink); opacity: 0; pointer-events: none;
+  transition: transform .38s var(--editorial-ease), width .38s var(--editorial-ease), opacity .2s;
+}
+.ts-editorial-shell .ts-editorial-nav[data-indicator-ready] .ts-editorial-nav-indicator { opacity: 1; }
+.ts-editorial-shell .ts-editorial-footer {
+  border-top: 1px solid var(--editorial-line); display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 22px;
+  padding-block: 30px 38px; font-size: 13px;
+}
+.ts-editorial-shell .ts-editorial-footer-nav,
+.ts-editorial-shell .ts-editorial-footer-socials { display: flex; gap: 16px; flex-wrap: wrap; }
+.ts-editorial-shell .ts-editorial-footer a { text-decoration: none; color: inherit; transition: color .2s ease; }
+.ts-editorial-shell .ts-editorial-footer a:hover,
+.ts-editorial-shell .ts-editorial-nav a:hover { color: var(--editorial-wine); }
+.ts-editorial-shell .ts-editorial-footer a:focus-visible,
+.ts-editorial-shell .ts-editorial-header a:focus-visible,
+.ts-editorial-shell .ts-editorial-skip:focus-visible { outline: 2px solid #405c76; outline-offset: 5px; }
+.ts-editorial-shell .ts-editorial-skip {
+  position: fixed; z-index: 1010; top: 12px; left: 12px;
+  background: var(--editorial-ink); color: var(--editorial-paper); padding: 10px 16px;
+  transform: translateY(-180%); text-decoration: none;
+}
+.ts-editorial-shell .ts-editorial-skip:focus { transform: translateY(0); }
+/* Align the already-migrated hero with the V15 shared wrap. Leave legacy page widths alone. */
+.ts-editorial-shell .home-page:has(> .ts-editorial-hero) {
+  width: min(calc(100% - 2 * var(--editorial-gutter)), 1340px);
+  padding-top: 0;
+}
+@media (max-width: 700px) {
+  .ts-editorial-shell { --editorial-header-height: 68px; }
+  .ts-editorial-shell .ts-editorial-header-inner { gap: 10px; padding-block: 9px; }
+  .ts-editorial-shell .ts-editorial-brand span { display: none; }
+  .ts-editorial-shell .ts-editorial-brand img { width: 40px; }
+  .ts-editorial-shell .ts-editorial-nav { gap: clamp(10px, 3vw, 16px); font-size: 13px; }
+  .ts-editorial-shell .ts-editorial-nav a { padding-block: 12px; }
+  .ts-editorial-shell .ts-editorial-footer { flex-direction: column; align-items: flex-start; }
+  .ts-editorial-shell .home-page:has(> .ts-editorial-hero) { width: calc(100% - 2 * var(--editorial-gutter)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-editorial-shell .ts-editorial-header,
+  .ts-editorial-shell .ts-editorial-nav a,
+  .ts-editorial-shell .ts-editorial-nav a::after,
+  .ts-editorial-shell .ts-editorial-nav-indicator,
+  .ts-editorial-shell .ts-editorial-footer a { transition: none; }
+}
+/* Reserved typography */
+.ts-editorial-shell .ts-editorial-brand > span {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  max-width: 7rem;
+}
+
+/* Compact branding for split-screen and mobile */
+@media (max-width: 1024px) {
+  .ts-editorial-shell .ts-editorial-brand > span {
+    display: none;
+  }
+}

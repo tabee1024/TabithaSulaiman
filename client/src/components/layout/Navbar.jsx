@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import tsLogo from "../../assets/brand/ts-logo.png";
+import { PublicLayoutContext } from "./PublicLayout";
 
-function Navbar() {
+function LegacyNavbar() {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const menuButtonRef = useRef(null);
@@ -105,6 +106,12 @@ function Navbar() {
             </NavLink>
         </header>
     );
+}
+
+// The persistent public layout owns navigation/footer; admin keeps legacy UI.
+function Navbar() {
+    const hasEditorialLayout = useContext(PublicLayoutContext);
+    return hasEditorialLayout ? null : <LegacyNavbar />;
 }
 
 export default Navbar;

@@ -1,4 +1,5 @@
 import Project from "../models/Project.js";
+import { buildPublishedAssociations } from "../utils/publishedAssociations.js";
 
 
 const SLUG_PATTERN =
@@ -33,6 +34,7 @@ const PUBLIC_LIST_FIELDS = [
     "lensEvidence",
     "filterFacets",
     "media",
+    "associations",
     "links",
 ];
 
@@ -90,7 +92,7 @@ function normalizeSortDate(value) {
 
 
 function serializePublishedProject(
-    project
+    project, associations = []
 ) {
     if (
         !project ||
@@ -102,6 +104,7 @@ function serializePublishedProject(
     return {
         id: project.slug,
         ...project.published,
+        associations,
 
         sortDate:
             normalizeSortDate(
@@ -115,6 +118,7 @@ export async function getPublishedProjects(
     request,
     response
 ) {
+    response.set("Cache-Control", "no-store");
     try {
         const projects =
             await Project.find({
@@ -138,17 +142,13 @@ export async function getPublishedProjects(
                 })
                 .lean();
 
+        const associationIndex = buildPublishedAssociations(projects);
         const publicProjects =
             projects
-                .map(
-                    serializePublishedProject
-                )
+                .map(project => serializePublishedProject(
+                    project, associationIndex.get(project.slug) || []
+                ))
                 .filter(Boolean);
-
-        response.set(
-            "Cache-Control",
-            "public, max-age=60, stale-while-revalidate=300"
-        );
 
         return response
             .status(200)
@@ -181,6 +181,7 @@ export async function getPublishedProjectBySlug(
     request,
     response
 ) {
+    response.set("Cache-Control", "no-store");
     const rawSlug =
         request.params.slug;
 
@@ -241,14 +242,15 @@ export async function getPublishedProjectBySlug(
                 });
         }
 
-        const publicProject =
-            serializePublishedProject(
-                project
-            );
-
-        response.set(
-            "Cache-Control",
-            "public, max-age=60, stale-while-revalidate=300"
+        // Read only the public fields needed for reciprocal associations.
+        const associationRecords = await Project.find({
+            publicationStatus: "published",
+            isArchived: false,
+            published: { $exists: true, $ne: null },
+        }).select("-_id slug published.title published.displayType published.media published.associations").lean();
+        const associationIndex = buildPublishedAssociations(associationRecords);
+        const publicProject = serializePublishedProject(
+            project, associationIndex.get(project.slug) || []
         );
 
         return response

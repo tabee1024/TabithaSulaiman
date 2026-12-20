@@ -514,6 +514,26 @@ const caseStudySchema = new mongoose.Schema(
     }
 );
 
+const associationSchema = new mongoose.Schema(
+    {
+        targetSlug: {
+            type: String,
+            required: true,
+            trim: true,
+            lowercase: true,
+            maxlength: 140,
+            match: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+        },
+        description: {
+            type: String,
+            trim: true,
+            maxlength: 300,
+            default: "",
+        },
+    },
+    { _id: false }
+);
+
 const projectContentSchema = new mongoose.Schema(
     {
         title: {
@@ -788,6 +808,17 @@ const projectContentSchema = new mongoose.Schema(
             validate: {
                 validator: limitedArray,
                 message: `Media cannot contain more than ${MAX_ARRAY_ITEMS} items.`,
+            },
+        },
+
+        associations: {
+            type: [associationSchema],
+            default: [],
+            validate: {
+                validator: (items) => limitedArray(items) &&
+                    new Set(items.map(item => item?.targetSlug)).size === items.length &&
+                    items.every(item => Boolean(item?.targetSlug)),
+                message: `Associations must have unique target slugs and contain at most ${MAX_ARRAY_ITEMS} items.`,
             },
         },
 

@@ -1,0 +1,230 @@
+/* contact letter. All selectors scoped to the new page. */
+.ts-contact-page { box-sizing:border-box; --letter-paper:#fbf8ef; --letter-wine:#852f25; --letter-green:#d8ddad; --letter-line:#c5b8a9; --letter-serif:var(--editorial-serif,Georgia,serif); --letter-sans:var(--editorial-sans,Arial,sans-serif); padding-block:clamp(42px,6vw,85px) clamp(76px,10vw,150px); }
+.ts-contact-page *, .ts-contact-page *::before,.ts-contact-page *::after{box-sizing:border-box;}
+.ts-contact-page .ts-contact-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,76px);align-items:start;}
+.ts-contact-page .ts-contact-intro{min-width:0;}
+.ts-contact-page h1{font:400 clamp(68px,9vw,140px)/.9 var(--letter-sans);letter-spacing:-.075em;margin:0 0 34px;color:inherit;}
+.ts-contact-page h1 em{font-family:var(--letter-serif);font-weight:400;color:var(--letter-wine);}
+.ts-contact-page .ts-contact-links{display:grid;max-width:450px;}
+.ts-contact-page .ts-contact-links a{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid #d7b9a8;font:400 clamp(17px,1.7vw,25px)/1.3 var(--letter-sans);text-decoration:none;color:inherit;}
+.ts-contact-page .ts-contact-links a:hover{color:inherit;}
+.ts-contact-page .ts-contact-stationery{max-width:410px;width:100%;margin:40px auto 0;}
+.ts-contact-page .ts-contact-envelope{position:relative;display:block;width:100%;height:auto;aspect-ratio:1.2;min-height:0;border:0;background:none;padding:0;cursor:pointer;isolation:isolate;text-align:left;overflow:visible;}
+.ts-contact-page .ts-contact-envelope-back{position:absolute;inset:31% 0 0;background:#b8bf8b;box-shadow:0 13px 25px #47342224;border-radius:3px;}
+.ts-contact-page .ts-contact-envelope-back::before{content:'';position:absolute;bottom:99%;left:0;width:100%;height:42%;background:#b8bf8b;clip-path:polygon(0 100%,50% 0,100% 100%);}
+.ts-contact-page .ts-contact-envelope-letter{position:absolute;left:9%;right:9%;top:14%;bottom:14%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:clamp(13px,2vw,26px);background:var(--letter-paper);color:var(--letter-wine);box-shadow:0 5px 14px #47342226;transform:rotate(-5deg);transition:transform .45s cubic-bezier(.2,1.25,.35,1);overflow:hidden;}
+.ts-contact-page .ts-contact-envelope-letter strong{font:italic 400 clamp(31px,4vw,58px)/.95 var(--letter-serif);letter-spacing:-.06em;}
+.ts-contact-page .ts-contact-envelope-letter>span{font:clamp(11px,1.3vw,16px)/1.4 var(--letter-sans);margin-top:12px;overflow-wrap:anywhere;}
+.ts-contact-page .ts-contact-envelope-letter small{font-size:28px;margin-left:auto;}
+.ts-contact-page .ts-contact-envelope:is(:hover,[aria-expanded=true]) .ts-contact-envelope-letter{transform:translateY(-16%) rotate(-3deg);}
+.ts-contact-page .ts-contact-envelope-fold{position:absolute;inset:31% 0 0;background:#d8ddad;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);border-radius:0 0 3px 3px;}
+.ts-contact-page .ts-contact-envelope-fold::after{content:'';position:absolute;inset:0;background:#c6cf9a;clip-path:polygon(0 100%,50% 40%,100% 100%);}
+.ts-contact-page .ts-contact-mail-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;font:14px/1.4 var(--letter-sans);}
+.ts-contact-page .ts-contact-mail-actions a,.ts-contact-page .ts-contact-mail-actions button{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;border:0;background:none;padding:4px 0;cursor:pointer;}
+.ts-contact-page .ts-contact-copy-status{font-size:13px;margin:8px 0 0;min-height:1.5em;overflow-wrap:anywhere;}
+.ts-contact-page .ts-contact-letter{min-width:0;background:var(--letter-paper);color:#1c211f;padding:clamp(24px,3.4vw,50px);box-shadow:0 14px 44px #30170f20;position:relative;margin:0;}
+.ts-contact-page .ts-letter-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--letter-line);padding-bottom:12px;margin-bottom:30px;font:12px/1.3 var(--letter-sans);color:#6c5d51;}
+.ts-contact-page .ts-letter-stamp{display:grid;place-items:center;width:43px;height:38px;border:1px dashed #9a5445;transform:rotate(7deg);flex:none;}
+.ts-contact-page .ts-letter-stamp{color:var(--letter-wine);font:bold 19px Georgia,serif;}
+.ts-contact-page .ts-contact-letter h2{font:400 clamp(40px,4.4vw,65px)/1.03 var(--letter-serif);letter-spacing:-.055em;color:var(--letter-wine);margin:0 0 26px;}
+.ts-contact-page .ts-letter-fields,.ts-contact-page .ts-letter-topic-menu fieldset{border:0;padding:0;margin:0;min-width:0;}
+.ts-contact-page .ts-letter-line{font:400 clamp(19px,1.65vw,25px)/1.8 var(--letter-serif);margin:0 0 25px;overflow-wrap:break-word;}
+.ts-contact-page .ts-letter-blank{display:inline-block;vertical-align:baseline;max-width:100%;min-width:0;min-height:38px;font:500 max(16px,.72em)/1.3 var(--letter-sans);color:var(--letter-wine);border:0;border-bottom:1px solid #9b7265;border-radius:0;padding:7px 6px;background:#e9e8d680;box-shadow:none;}
+.ts-contact-page .ts-letter-blank::placeholder{color:#706b59;opacity:1;font-style:italic;font-weight:400;}
+.ts-contact-page .ts-letter-name{width:min(100%,220px);}.ts-contact-page .ts-letter-title{width:132px;}.ts-contact-page .ts-letter-company{width:158px;}.ts-contact-page .ts-letter-email{width:min(100%,260px);}
+.ts-contact-page select.ts-letter-blank{background:#e3e6c5;cursor:pointer;padding-right:8px;appearance:auto;}.ts-contact-page .ts-letter-verb{width:157px;}.ts-contact-page .ts-letter-reason{width:min(100%,245px);}
+.ts-contact-page .ts-letter-optional{display:inline-flex;flex-direction:column;vertical-align:top;align-items:stretch;max-width:100%;line-height:1.3;margin-inline:3px;}
+.ts-contact-page .ts-letter-optional small{font:600 10px/1.4 var(--letter-sans);text-align:center;letter-spacing:.12em;text-transform:uppercase;color:#76695d;margin:7px 0 5px;}
+.ts-contact-page .ts-letter-topic-box{display:block;position:relative;max-width:100%;font:16px/1.4 var(--letter-sans);}
+.ts-contact-page .ts-letter-topic-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;min-width:min(145px,100%);max-width:100%;padding:7px 9px;background:#e3e6c5;color:var(--letter-wine);border:0;border-bottom:1px solid #9b7265;border-radius:0;font:inherit;text-align:left;cursor:pointer;}
+.ts-contact-page .ts-letter-topic-toggle span:first-child{overflow-wrap:anywhere;min-width:0;}
+.ts-contact-page .ts-letter-topic-menu{position:absolute;top:calc(100% + 5px);right:0;z-index:5;width:235px;max-width:70vw;padding:14px;background:#f8f6e9;box-shadow:0 8px 25px #39251d26;border:1px solid #b9b39e;}
+.ts-contact-page .ts-letter-topic-menu legend{font:12px/1.4 var(--letter-sans);margin-bottom:8px;color:#6c5d51;}
+.ts-contact-page .ts-letter-topic-menu label{display:flex;gap:9px;align-items:center;min-height:38px;font:15px/1.3 var(--letter-sans);cursor:pointer;}
+.ts-contact-page .ts-letter-topic-menu input{appearance:auto;width:18px;height:18px;min-width:18px;margin:0;padding:0;accent-color:var(--letter-wine);}
+.ts-contact-page .ts-letter-topic-done{font:600 14px/1.3 var(--letter-sans);background:#d1d5a6;width:100%;padding:10px;border:0;color:#191b18;cursor:pointer;margin-top:9px;}
+.ts-contact-page .ts-letter-message{margin:20px 0 24px;}.ts-contact-page .ts-letter-message label{display:block;font:400 clamp(19px,1.65vw,25px)/1.4 var(--letter-serif);margin-bottom:12px;}
+.ts-contact-page .ts-letter-message textarea{display:block;resize:vertical;width:100%;min-width:0;min-height:150px;font:16px/30px var(--letter-sans);border:0;border-radius:0;box-shadow:none;background:repeating-linear-gradient(to bottom,transparent 0 29px,#d5c9b9 29px 30px);padding:0 4px;color:inherit;}
+.ts-contact-page .ts-letter-count{font:12px/1.5 var(--letter-sans);text-align:right;color:#6c5d51;margin:6px 0 0;}.ts-contact-page .ts-letter-count[data-over=true]{color:#a1261b;}
+.ts-contact-page .ts-letter-bottom{border-top:1px solid var(--letter-line);margin-top:28px;padding-top:18px;display:flex;flex-direction:column;gap:9px;font:17px/1.5 var(--letter-serif);}
+.ts-contact-page .ts-letter-signature{font:italic 32px/1.2 'Segoe Script','Apple Chancery','Brush Script MT',Georgia,cursive;color:var(--letter-wine);overflow-wrap:anywhere;}
+.ts-contact-page .ts-letter-send{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;background:#d1d5a6;color:#181715;min-height:49px;padding:12px 19px;border:0;border-radius:0;font:600 16px/1.4 var(--letter-sans);margin-top:24px;cursor:pointer;transition:transform .25s,background .2s;max-width:100%;}
+.ts-contact-page .ts-letter-send:hover:not(:disabled){transform:translateY(-2px);background:#c4ca91;}.ts-contact-page .ts-letter-send:disabled{opacity:.65;cursor:not-allowed;}
+.ts-contact-page .ts-letter-note,.ts-contact-page .ts-letter-status{font:13px/1.55 var(--letter-sans);margin:16px 0 0;color:#6c5d51;overflow-wrap:anywhere;}.ts-contact-page .ts-letter-status:empty{margin:0;}.ts-contact-page .ts-letter-status[data-phase=error]{color:#982d22;}.ts-contact-page .ts-letter-status[data-phase=success]{color:#45542b;font-weight:600;}
+.ts-contact-page :is(button,a,input,select,textarea):focus-visible,.ts-contact-page .ts-letter-status:focus-visible{outline:2px solid #405c76;outline-offset:3px;}
+@media(max-width:900px){.ts-contact-page .ts-contact-layout{grid-template-columns:minmax(0,1fr);gap:36px;}.ts-contact-page .ts-contact-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:center;gap:22px;}.ts-contact-page .ts-contact-stationery{margin:12px auto 0;}.ts-contact-page h1{font-size:clamp(68px,13vw,125px);}}
+@media(max-width:560px){.ts-contact-page .ts-contact-intro{grid-template-columns:minmax(0,1fr);}.ts-contact-page .ts-contact-stationery{max-width:280px;}.ts-contact-page .ts-contact-letter{padding:24px 18px;}.ts-contact-page .ts-letter-line{font-size:21px;line-height:1.75;margin-bottom:20px;}.ts-contact-page .ts-letter-optional{margin-inline:1px;}.ts-contact-page .ts-letter-topic-menu{position:static;width:100%;max-width:100%;margin-top:5px;}.ts-contact-page .ts-letter-send{width:100%;}.ts-contact-page .ts-letter-top{margin-bottom:23px;}}
+@media(prefers-reduced-motion:reduce){.ts-contact-page .ts-contact-envelope-letter,.ts-contact-page .ts-letter-send{transition:none;}.ts-contact-page .ts-letter-send:hover:not(:disabled){transform:none;}}
+/* Successful submission only: fold, insert, seal, stamp and fly. */
+.ts-post-stage{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#39251d66;backdrop-filter:blur(4px);pointer-events:none;overflow:hidden;animation:tsPostBackdrop 2.65s both;}
+.ts-post-scene{position:relative;width:min(340px,76vw);height:330px;perspective:900px;}
+.ts-post-mail{position:absolute;inset:0;transform-origin:50% 70%;animation:tsPostFly 2.65s cubic-bezier(.3,.04,.25,1) both;}
+.ts-post-back{position:absolute;bottom:28px;left:0;right:0;height:170px;background:#c4ca96;box-shadow:0 15px 40px #28130e33;border-radius:4px;}
+.ts-post-sheet{position:absolute;z-index:2;top:0;left:12%;width:76%;height:240px;transform-style:preserve-3d;animation:tsPostInsert 2.65s both;}
+.ts-post-panel{position:absolute;left:0;width:100%;height:80px;background:#fbf8ef;color:#852f25;padding:12px 16px;box-sizing:border-box;backface-visibility:visible;border:1px solid #d8cdbb;overflow:hidden;font:14px/1.3 Georgia,serif;}
+.ts-post-panel.ts-post-top{top:0;transform-origin:bottom;animation:tsPostTop 2.65s both;}
+.ts-post-panel.ts-post-middle{top:80px;}
+.ts-post-panel.ts-post-bottom{top:160px;transform-origin:top;animation:tsPostBottom 2.65s both;}
+.ts-post-panel b{font:italic 23px Georgia,serif;display:block;margin-bottom:4px;}
+.ts-post-ink{display:block;height:1px;background:#c5b5a1;margin:9px 0;}
+.ts-post-pocket{position:absolute;z-index:3;bottom:28px;left:0;right:0;height:170px;background:#dce0b6;clip-path:polygon(0 0,50% 51%,100% 0,100% 100%,0 100%);}
+.ts-post-pocket:after{content:'';position:absolute;inset:0;background:#b4be89;clip-path:polygon(0 100%,50% 43%,100% 100%);}
+.ts-post-flap{position:absolute;z-index:4;bottom:28px;left:0;right:0;height:170px;background:#cbd2a2;clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:top;animation:tsPostSeal 2.65s both;}
+.ts-post-stamp{position:absolute;z-index:5;bottom:74px;right:24px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#852f25;color:#fbf8ef;font:italic 15px Georgia,serif;animation:tsPostStamp 2.65s both;}
+@keyframes tsPostBackdrop{0%{opacity:0}8%,91%{opacity:1}100%{opacity:0}}
+ .ts-post-panel.ts-post-top > *{animation:tsPostHideTop 2.65s both}.ts-post-panel.ts-post-bottom > *{animation:tsPostHideBottom 2.65s both}
+@keyframes tsPostHideTop{0%,18%{opacity:1}19%,100%{opacity:0}}
+@keyframes tsPostHideBottom{0%,35%{opacity:1}36%,100%{opacity:0}}
+@keyframes tsPostTop{0%,10%{transform:rotateX(0)}28%,100%{transform:rotateX(-178deg)}}
+@keyframes tsPostBottom{0%,27%{transform:rotateX(0)}45%,100%{transform:rotateX(178deg)}}
+@keyframes tsPostInsert{0%,46%{transform:translateY(0)}65%,100%{transform:translateY(112px)}}
+@keyframes tsPostSeal{0%,64%{transform:rotateX(180deg);opacity:0}65%{opacity:1;transform:rotateX(180deg)}76%,100%{opacity:1;transform:rotateX(0)}}
+@keyframes tsPostStamp{0%,75%{opacity:0;transform:scale(1.7)}83%,100%{opacity:1;transform:scale(1)}}
+@keyframes tsPostFly{0%,78%{transform:translate(0,0) rotate(-3deg)}85%{transform:translate(-12px,8px) rotate(-9deg)}100%{transform:translate(85vw,-70vh) rotate(24deg) scale(.65)}}
+
+
+@media(prefers-reduced-motion:reduce){.ts-post-stage{display:none;}}
+
+/* legible native selects and stationery, without changing the send flow. */
+.ts-contact-page .ts-letter-verb{width:min(100%,195px);}
+.ts-contact-page .ts-letter-reason{width:min(100%,280px);}
+.ts-contact-page select.ts-letter-blank{font-size:clamp(16px,1.25vw,18px);padding-inline:9px 26px;}
+.ts-contact-page .ts-contact-stationery{container-type:inline-size;}
+.ts-contact-page .ts-contact-envelope{margin-top:18px;}
+.ts-contact-page .ts-contact-envelope-letter{top:-5%;padding:5%;transform:rotate(-3deg);}
+.ts-contact-page .ts-contact-envelope-letter strong{font-size:clamp(22px,10cqw,44px);}
+.ts-contact-page .ts-contact-envelope-letter>span{font-size:clamp(11px,3.6cqw,16px);margin-top:6px;}
+.ts-contact-page .ts-contact-envelope:is(:hover,[aria-expanded=true]) .ts-contact-envelope-letter{transform:translateY(-10%) rotate(-2deg);}
+
+/* Spam trap: not part of the visible letter or keyboard tab order. */
+.ts-contact-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+/* stationery proportions; presentation only. */
+.ts-contact-page {
+  --letter-paper: #fbf8ef;
+  padding-block: clamp(48px, 6vw, 92px) clamp(76px, 10vw, 150px);
+}
+.ts-contact-page .ts-contact-layout {
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(32px, 5vw, 76px);
+}
+.ts-contact-page h1 {
+  font: 500 clamp(74px, 9.3vw, 140px)/.86 var(--letter-sans);
+  letter-spacing: -.085em;
+  margin-bottom: 28px;
+}
+.ts-contact-page .ts-contact-links a { padding: 11px 0; }
+.ts-contact-page .ts-contact-stationery { margin: 36px auto 0; padding: 14px 12px 0; }
+.ts-contact-page .ts-contact-envelope { aspect-ratio: 1.24; margin-top: 0; }
+.ts-contact-page .ts-contact-envelope-back {
+  inset: 22% 0 0;
+  background: #d1d5a6;
+  transform: rotate(-7deg);
+  box-shadow: 0 20px 32px #29130b29;
+}
+.ts-contact-page .ts-contact-envelope-back::before { content: none; }
+.ts-contact-page .ts-contact-envelope-letter {
+  left: 9%; right: 9%; top: 0; bottom: 28%;
+  background: #f5f0e9; color: #181715;
+  padding: 5%; transform: rotate(4deg);
+  box-shadow: 0 12px 25px #34190f25;
+  transition: transform .62s cubic-bezier(.17,.9,.25,1.12);
+}
+.ts-contact-page .ts-contact-envelope-letter strong {
+  font: italic 400 clamp(23px, 9.4cqw, 48px)/.95 var(--letter-serif);
+  letter-spacing: -.045em;
+}
+.ts-contact-page .ts-contact-envelope-letter > span {
+  font: 600 clamp(11px, 3.7cqw, 17px)/1.35 var(--letter-sans);
+  letter-spacing: -.025em; margin-top: 8px;
+}
+.ts-contact-page .ts-contact-envelope-letter small { font-size: 15px; margin-top: 8px; }
+.ts-contact-page .ts-contact-envelope-fold {
+  inset: 44% 0 0; transform: rotate(-7deg);
+  background: #dfe1b7; clip-path: polygon(0 0,50% 49%,100% 0,100% 100%,0 100%);
+}
+.ts-contact-page .ts-contact-envelope-fold::after {
+  background: #bfc794; clip-path: polygon(0 100%,50% 29%,100% 100%);
+}
+.ts-contact-page .ts-contact-envelope:is(:hover,:focus-visible,[aria-expanded=true]) .ts-contact-envelope-letter {
+  transform: translateY(-10%) rotate(4deg);
+}
+.ts-contact-page .ts-contact-mail-actions { margin-top: 27px; }
+.ts-contact-page .ts-contact-letter {
+  padding: clamp(24px, 3.6vw, 52px);
+  box-shadow: 0 14px 44px #30170f20, 0 0 0 1px #c5b8a92e;
+}
+.ts-contact-page .ts-contact-letter h2 { font-style: italic; margin-bottom: 24px; }
+.ts-contact-page .ts-letter-top { margin-bottom: 28px; letter-spacing: .01em; }
+.ts-contact-page .ts-letter-line {
+  font-size: clamp(19px, 1.65vw, 25px); line-height: 1.85;
+  margin-bottom: 20px;
+}
+/* The first grid row establishes the inline baseline; optional captions sit below. */
+.ts-contact-page .ts-letter-optional {
+  display: inline-grid; grid-template-columns: minmax(0, 1fr);
+  vertical-align: baseline; width: max-content; max-width: 100%; margin-inline: 2px;
+}
+.ts-contact-page .ts-letter-optional:has(.ts-letter-verb) { width: min(172px, 100%); }
+.ts-contact-page .ts-letter-optional:has(.ts-letter-title) { width: min(144px, 100%); }
+.ts-contact-page .ts-letter-optional:has(.ts-letter-company) { width: min(168px, 100%); }
+.ts-contact-page .ts-letter-optional > .ts-letter-blank { width: 100%; }
+.ts-contact-page .ts-letter-optional small { margin: 6px 0 4px; line-height: 1.25; }
+.ts-contact-page .ts-letter-blank {
+  min-height: 38px; font-size: 16px; padding: 7px 6px;
+  background: #e9e8d64d; transition: background .18s, border-color .18s;
+}
+.ts-contact-page .ts-letter-blank:focus { background-color: #e1e5c5; border-color: #405c76; }
+.ts-contact-page .ts-letter-name { width: min(100%, 220px); }
+.ts-contact-page .ts-letter-title { width: min(100%, 144px); }
+.ts-contact-page .ts-letter-company { width: min(100%, 168px); }
+.ts-contact-page .ts-letter-email { width: min(100%, 260px); }
+/* Custom chevron with native keyboard/select behavior and sufficient text space. */
+.ts-contact-page select.ts-letter-blank {
+  appearance: none; padding: 7px 29px 7px 8px;
+  background: #e3e6c5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2339432f' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;
+  font-size: 16px; cursor: pointer;
+}
+.ts-contact-page .ts-letter-verb { width: min(100%, 172px); }
+.ts-contact-page .ts-letter-reason { width: min(100%, 242px); }
+.ts-contact-page .ts-letter-topic-toggle { min-height: 38px; }
+.ts-contact-page .ts-letter-topic-toggle[aria-expanded=true] > span:last-child { transform: rotate(180deg); }
+.ts-contact-page .ts-letter-optional:has(.ts-letter-topic-toggle[aria-expanded=true]) { min-width: min(100%, 235px); }
+.ts-contact-page .ts-letter-topic-menu { width: 235px; max-width: 100%; top: calc(100% + 23px); }
+.ts-contact-page .ts-letter-message { margin-block: 22px 20px; }
+.ts-contact-page .ts-letter-bottom { margin-top: 24px; }
+.ts-contact-page .ts-letter-signature {
+  font: italic 400 clamp(30px, 3vw, 42px)/1.15 'Segoe Script','Apple Chancery','Brush Script MT',var(--letter-serif);
+  letter-spacing: -.035em;
+}
+.ts-contact-page .ts-letter-send { margin-top: 22px; }
+/* Keep the original 2.65-second animation synchronized with ContactForm. */
+.ts-post-stage { background: #39251d55; backdrop-filter: blur(3px); }
+.ts-post-back { background: #d1d5a6; }
+.ts-post-pocket { background: #dfe1b7; }
+.ts-post-pocket::after { background: #bfc794; }
+.ts-post-flap { background: #cbd2a2; }
+@media (max-width: 980px) {
+  .ts-contact-page .ts-contact-layout { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+  .ts-contact-page .ts-contact-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 24px; align-items: center; }
+  .ts-contact-page h1 { font-size: clamp(68px, 12vw, 125px); }
+  .ts-contact-page .ts-contact-stationery { margin: 12px auto 0; }
+  .ts-contact-page .ts-letter-topic-menu { position: static; margin-top: 5px; }
+}
+@media (max-width: 560px) {
+  .ts-contact-page .ts-contact-intro { grid-template-columns: minmax(0, 1fr); }
+  .ts-contact-page .ts-contact-stationery { max-width: 300px; }
+  .ts-contact-page .ts-contact-letter { padding: 24px 18px; }
+  .ts-contact-page .ts-letter-line { font-size: 21px; line-height: 1.75; }
+  .ts-contact-page .ts-letter-optional { margin-inline: 1px; }
+  .ts-contact-page .ts-letter-topic-menu { width: 100%; }
+  .ts-contact-page .ts-letter-send { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-contact-page .ts-contact-envelope-letter,
+  .ts-contact-page .ts-letter-blank { transition: none; }
+}
+
+.ts-editorial-shell .ts-editorial-content:has(> .ts-contact-page) { background:#803a2b; color:#f5f0e9; }
+.ts-contact-page .ts-contact-links a:last-child { border-bottom:1px solid #d7b9a8; }
+.ts-contact-page .ts-contact-intro :is(a,button):focus-visible { outline-color:#e2e7bf; }

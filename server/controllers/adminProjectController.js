@@ -34,6 +34,7 @@ const EDITABLE_DRAFT_FIELDS = [
      "filterFacets",
      "caseStudy",
      "media",
+     "associations",
      "links",
 ];
 

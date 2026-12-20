@@ -891,9 +891,36 @@
         gap: 0.45rem;
     }
 
+    .mockup-sort-label select {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .work-control-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+
+    .work-filter-detail-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .work-filter-detail-row .work-context-selects,
+    .work-filter-detail-row .work-selected-filters,
+    .work-filter-clear {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .work-filter-clear {
+        align-self: start;
+        justify-self: end;
+    }
+
 
     /* ======================================================
-       12. WORK SKILLS
+    12. WORK SKILLS
        ====================================================== */
 
     .work-skills-section {

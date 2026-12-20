@@ -1,76 +1,26 @@
-import Navbar from "../components/layout/Navbar";
-import ContactForm from "../components/contact/ContactForm";
-import Footer from "../components/layout/Footer";
+import { useState } from 'react';
+import ContactForm from '../components/contact/ContactForm';
 
-const contactMethods = [
-    {
-        label: "Email",
-        value: "Use the form for the fastest context-rich message.",
-    },
-    {
-        label: "LinkedIn",
-        value: "Best for networking, opportunities, and professional updates.",
-    },
-    {
-        label: "GitHub",
-        value: "Best for reviewing code, project structure, and implementation work.",
-    },
-];
 
-function Contact() {
-    return (
-        <>
-            <Navbar />
 
-            <main className="home-page contact-page">
-                <section className="home-section contact-hero-section" aria-labelledby="contact-title">
-                    <div className="section-heading">
-                        <p className="eyebrow">Contact</p>
-                        <h1 id="contact-title">Let’s connect with context.</h1>
-                        <p>
-                            Reach out about opportunities, collaborations, project feedback,
-                            mentorship, networking, or thoughtful questions about my work.
-                        </p>
-                    </div>
-
-                    <aside className="contact-privacy-card" aria-label="Contact privacy note">
-                        <p className="project-section-label">Privacy note</p>
-                        <p>
-                            Messages are used only so I can respond. Contact submissions are
-                            handled through my backend and are not sold or shared.
-                        </p>
-                    </aside>
-                </section>
-
-                <section className="home-section contact-layout" aria-label="Contact options and form">
-                    <div className="contact-info-panel">
-                        <div className="section-heading contact-panel-heading">
-                            <p className="eyebrow">Ways to Reach Me</p>
-                            <h2>Choose the path that fits the message.</h2>
-                            <p>
-                                The form is best when you want to include useful context like role,
-                                company, reason for reaching out, and project details.
-                            </p>
-                        </div>
-
-                        <div className="contact-method-grid">
-                            {contactMethods.map((method) => (
-                                <article className="contact-method-card" key={method.label}>
-                                    <h3>{method.label}</h3>
-                                    <p>{method.value}</p>
-                                </article>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="content-card contact-card">
-                        <ContactForm />
-                    </div>
-                </section>
-            </main>
-            <Footer />
-        </>
-    );
+const email = 'tabisul04@gmail.com';
+function ContactStationery() {
+  const [lifted,setLifted] = useState(false);
+  const [status,setStatus] = useState('');
+  async function copyEmail() {
+    try { await navigator.clipboard.writeText(email);setStatus('Email copied.'); }
+    catch {setStatus(`Copy this address: ${email}`);}
+  }
+  return <div className="ts-contact-stationery">
+    <button type="button" className="ts-contact-envelope" aria-expanded={lifted} aria-label={lifted?'Lower email stationery':'Lift email stationery'} onClick={()=>setLifted(v=>!v)}>
+      <span className="ts-contact-envelope-back"/><span className="ts-contact-envelope-letter"><strong>Tabitha<br/>Sulaiman.</strong><span>{email}</span><small aria-hidden="true">✳</small></span><span className="ts-contact-envelope-fold"/>
+    </button>
+    <div className="ts-contact-mail-actions"><a href={`mailto:${email}`}>Write an email ↗</a><button type="button" onClick={copyEmail}>Copy email</button></div>
+    <p role="status" className="ts-contact-copy-status">{status}</p>
+  </div>;
 }
-
-export default Contact;
+export default function Contact() {
+  return <main className="ts-editorial-wrap ts-contact-page">
+    <div className="ts-contact-layout"><section className="ts-contact-intro" aria-labelledby="ts-contact-heading"><div><h1 id="ts-contact-heading">Get in<br/>touch.</h1><div className="ts-contact-links"><a href={`mailto:${email}`}>Email <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/tabithasulaiman/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/tabee1024" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div><ContactStationery/></section><ContactForm/></div>
+  </main>;
+}
